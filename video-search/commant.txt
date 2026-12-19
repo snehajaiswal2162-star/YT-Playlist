@@ -1,0 +1,5 @@
+1. First Command to have all video of the playlist. Which s there in the Playlist.json
+python -m yt_dlp --flat-playlist --dump-single-json "https://youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0&si=LRCCPeqXRtfdiYnX" > playlist.json
+
+2. Download all the audio
+yt-dlp -x --audio-format mp3 --postprocessor-args "ffmpeg:-ac 1 -ar 16000 -b:a 48k" -o "audio/%(id)s.%(ext)s" --download-archive downloaded.txt --ignore-errors --sleep-interval 2 --max-sleep-interval 5 "https://youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0&si=b4U8xeRiNPEWZgK-"
